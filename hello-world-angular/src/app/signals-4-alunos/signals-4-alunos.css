@@ -1,0 +1,12 @@
+.aprovado {
+  color: green;
+}
+
+.reprovado {
+  color: red;
+}
+
+.mensagem-erro {
+  color: red;
+  margin-bottom: 0.5rem;
+}

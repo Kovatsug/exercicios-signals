@@ -1,0 +1,7 @@
+<div class="pagina">
+  <div class="card">
+    <h2>Autenticação</h2>
+    <p class="status" [class.logado]="logado()">O usuário está {{ frase() }}</p>
+    <button (click)="alternarLogin()">{{ textoBotao() }}</button>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="pagina">
+  <div class="card">
+    <h2>Visualizador de imagem</h2>
+    <label for="campo-url">URL da imagem:</label>
+    <input
+      id="campo-url"
+      type="text"
+      placeholder="Cole aqui o endereço da imagem"
+      [value]="url()"
+      (input)="mudouUrl(); url.set($any($event.target).value)"
+    />
+
+    <div class="area-imagem">
+      @if (url() === '') {
+        <p class="mensagem">Digite uma URL para ver a imagem.</p>
+      } @else if (erro()) {
+        <p class="mensagem erro">Não foi possível carregar a imagem. Verifique a URL.</p>
+      } @else {
+        <img [src]="url()" alt="Imagem informada pelo usuário" (error)="imagemFalhou()" />
+      }
+    </div>
+  </div>
+</div>

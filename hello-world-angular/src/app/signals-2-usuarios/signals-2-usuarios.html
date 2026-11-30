@@ -1,0 +1,14 @@
+<div class="pagina">
+  <div class="card">
+    <h2>Lista de Usuários</h2>
+    <ul class="lista-usuarios">
+      @for (u of usuarios(); track u.id) {
+        <li>
+          {{ u.id }} - {{ u.nome }} - {{ u.idade }} anos
+        </li>
+      } @empty {
+        <li>Nenhum usuário cadastrado.</li>
+      }
+    </ul>
+  </div>
+</div>

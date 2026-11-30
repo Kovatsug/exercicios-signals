@@ -1,0 +1,32 @@
+<div class="pagina">
+  <div class="card">
+    <h2>Login</h2>
+    <form (submit)="fazerLogin($event)">
+      <label for="campo-usuario">Usuário:</label>
+      <input
+        id="campo-usuario"
+        type="text"
+        placeholder="Digite o usuário"
+        [value]="usuario()"
+        (input)="usuario.set($any($event.target).value)"
+      />
+
+      <label for="campo-senha">Senha:</label>
+      <input
+        id="campo-senha"
+        type="password"
+        placeholder="Digite a senha"
+        [value]="senha()"
+        (input)="senha.set($any($event.target).value)"
+      />
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p>{{ mensagem() }}</p>
+
+    @if (erroCredenciais()) {
+      <p class="erro">Usuário ou senha incorretos.</p>
+    }
+  </div>
+</div>

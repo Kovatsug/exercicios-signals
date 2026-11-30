@@ -1,0 +1,42 @@
+<div class="pagina">
+  <div class="card">
+    <h2>Cadastro de Alunos</h2>
+
+    <div class="formulario">
+      <label for="campo-nome">Nome do aluno:</label>
+      <input
+        id="campo-nome"
+        type="text"
+        placeholder="Digite o nome"
+        [value]="nome()"
+        (input)="nome.set($any($event.target).value)"
+      />
+
+      <label for="campo-media">Média final:</label>
+      <input
+        id="campo-media"
+        type="text"
+        placeholder="Média"
+        [value]="media() === null ? '' : media()"
+        (input)="media.set($any($event.target).value)"
+      />
+
+      <button (click)="cadastrar()">Cadastrar</button>
+    </div>
+
+    @if (erro()) {
+      <p class="mensagem-erro">{{ erro() }}</p>
+    }
+
+    <h3>Alunos cadastrados</h3>
+    <ul class="lista-alunos">
+      @for (a of alunos(); track a.nome) {
+        <li [class.aprovado]="a.media >= 7" [class.reprovado]="a.media < 7">
+          {{ a.nome }} - Média: {{ a.media }} ({{ status(a.media) }})
+        </li>
+      } @empty {
+        <li class="vazio">Nenhum aluno cadastrado.</li>
+      }
+    </ul>
+  </div>
+</div>
